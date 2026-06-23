@@ -1,106 +1,116 @@
-<div class="min-h-screen bg-gray-50 py-6">
+<main class="min-h-screen bg-gray-50 py-6">
   <div class="max-w-4xl mx-auto px-4">
 
-    <!-- Banner -->
-    <div class="h-28 rounded-xl bg-gradient-to-r from-blue-200 via-purple-100 to-yellow-100 mb-0"></div>
+    <div aria-hidden="true" class="h-28 rounded-xl bg-gradient-to-r from-blue-200 via-purple-100 to-yellow-100 mb-0"></div>
 
-    <!-- Perfil -->
-    <div class="bg-white rounded-xl shadow-sm border border-gray-100 px-8 py-6">
-      <div class="flex items-center gap-4 mb-8 -mt-10">
+    <section aria-label="Editar perfil de usuario" class="bg-white rounded-xl shadow-sm border border-gray-100 px-8 py-6">
+      <header class="flex items-center gap-4 mb-8 -mt-10">
         <img
           src="https://i.pravatar.cc/150?img=47"
-          alt="Alexa Rawles"
+          alt="Foto de perfil de Alexa Rawles"
           class="w-20 h-20 rounded-full border-4 border-white shadow object-cover"
         />
         <div class="mt-6">
-          <h2 class="text-lg font-semibold text-gray-800">Alexa Rawles</h2>
+          <h1 class="text-lg font-semibold text-gray-800">Alexa Rawles</h1>
           <p class="text-sm text-gray-400">alexarawles&#64;gmail.com</p>
         </div>
-      </div>
+      </header>
 
-      <form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+      <form [formGroup]="profileForm" (ngSubmit)="onSubmit()" novalidate>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
-          <!-- Nombres -->
           <div>
-            <label class="block text-sm text-gray-600 mb-1">Nombres</label>
+            <label for="nombres" class="block text-sm text-gray-600 mb-1">Nombres</label>
             <input
+              id="nombres"
               type="text"
               formControlName="nombres"
               placeholder="Your First Name"
+              aria-required="true"
+              [attr.aria-invalid]="nombres?.invalid && nombres?.touched"
               class="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-600 outline-none focus:border-blue-400 transition-colors"
               [class.border-red-500]="nombres?.invalid && nombres?.touched"
             />
-            <p class="text-red-500 text-xs mt-1" *ngIf="nombres?.invalid && nombres?.touched">
+            <p role="alert" class="text-red-500 text-xs mt-1" *ngIf="nombres?.invalid && nombres?.touched">
               El nombre es requerido.
             </p>
           </div>
 
-          <!-- Apellidos -->
           <div>
-            <label class="block text-sm text-gray-600 mb-1">Apellidos</label>
+            <label for="apellidos" class="block text-sm text-gray-600 mb-1">Apellidos</label>
             <input
+              id="apellidos"
               type="text"
               formControlName="apellidos"
               placeholder="Your First Name"
+              aria-required="true"
+              [attr.aria-invalid]="apellidos?.invalid && apellidos?.touched"
               class="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-600 outline-none focus:border-blue-400 transition-colors"
               [class.border-red-500]="apellidos?.invalid && apellidos?.touched"
             />
-            <p class="text-red-500 text-xs mt-1" *ngIf="apellidos?.invalid && apellidos?.touched">
+            <p role="alert" class="text-red-500 text-xs mt-1" *ngIf="apellidos?.invalid && apellidos?.touched">
               Los apellidos son requeridos.
             </p>
           </div>
 
-          <!-- Teléfono -->
           <div>
-            <label class="block text-sm text-gray-600 mb-1">Número de teléfono</label>
+            <label for="telefono" class="block text-sm text-gray-600 mb-1">Número de teléfono</label>
             <input
+              id="telefono"
               type="tel"
               formControlName="telefono"
               placeholder="Your First Name"
+              aria-required="true"
+              [attr.aria-invalid]="telefono?.invalid && telefono?.touched"
               class="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-600 outline-none focus:border-blue-400 transition-colors"
               [class.border-red-500]="telefono?.invalid && telefono?.touched"
             />
-            <p class="text-red-500 text-xs mt-1" *ngIf="telefono?.invalid && telefono?.touched">
+            <p role="alert" class="text-red-500 text-xs mt-1" *ngIf="telefono?.invalid && telefono?.touched">
               El teléfono es requerido.
             </p>
           </div>
 
-          <!-- Email -->
           <div>
-            <label class="block text-sm text-gray-600 mb-1">Correo electrónico</label>
+            <label for="email" class="block text-sm text-gray-600 mb-1">Correo electrónico</label>
             <input
+              id="email"
               type="email"
               formControlName="email"
               placeholder="Your First Name"
+              aria-required="true"
+              [attr.aria-invalid]="email?.invalid && email?.touched"
               class="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-600 outline-none focus:border-blue-400 transition-colors"
               [class.border-red-500]="email?.invalid && email?.touched"
             />
-            <p class="text-red-500 text-xs mt-1" *ngIf="email?.invalid && email?.touched">
+            <p role="alert" class="text-red-500 text-xs mt-1" *ngIf="email?.invalid && email?.touched">
               Ingresa un correo válido.
             </p>
           </div>
 
-          <!-- Identidad -->
           <div>
-            <label class="block text-sm text-gray-600 mb-1">Número de Identidad</label>
+            <label for="identidad" class="block text-sm text-gray-600 mb-1">Número de Identidad</label>
             <input
+              id="identidad"
               type="text"
               formControlName="identidad"
               placeholder="Your First Name"
+              aria-required="true"
+              [attr.aria-invalid]="identidad?.invalid && identidad?.touched"
               class="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-600 outline-none focus:border-blue-400 transition-colors"
               [class.border-red-500]="identidad?.invalid && identidad?.touched"
             />
-            <p class="text-red-500 text-xs mt-1" *ngIf="identidad?.invalid && identidad?.touched">
+            <p role="alert" class="text-red-500 text-xs mt-1" *ngIf="identidad?.invalid && identidad?.touched">
               La identidad es requerida.
             </p>
           </div>
 
-          <!-- Fecha de nacimiento -->
           <div>
-            <label class="block text-sm text-gray-600 mb-1">Fecha de nacimiento</label>
+            <label for="fechaNacimiento" class="block text-sm text-gray-600 mb-1">Fecha de nacimiento</label>
             <select
+              id="fechaNacimiento"
               formControlName="fechaNacimiento"
+              aria-required="true"
+              [attr.aria-invalid]="fechaNacimiento?.invalid && fechaNacimiento?.touched"
               class="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-400 outline-none focus:border-blue-400 transition-colors"
               [class.border-red-500]="fechaNacimiento?.invalid && fechaNacimiento?.touched"
             >
@@ -109,7 +119,7 @@
               <option value="1995-05-15">15/05/1995</option>
               <option value="2000-10-20">20/10/2000</option>
             </select>
-            <p class="text-red-500 text-xs mt-1" *ngIf="fechaNacimiento?.invalid && fechaNacimiento?.touched">
+            <p role="alert" class="text-red-500 text-xs mt-1" *ngIf="fechaNacimiento?.invalid && fechaNacimiento?.touched">
               La fecha es requerida.
             </p>
           </div>
@@ -120,11 +130,12 @@
           <button
             type="submit"
             [disabled]="profileForm.invalid"
+            aria-label="Guardar cambios del perfil"
             class="bg-blue-500 hover:bg-blue-600 text-white font-medium px-6 py-2 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
             Guardar
           </button>
         </div>
       </form>
-    </div>
+    </section>
   </div>
-</div>
+</main>
